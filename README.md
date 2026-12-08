@@ -4,6 +4,22 @@ Aplicación web para la administración y el control de inventarios, desarrollad
 
 El sistema permite gestionar productos, categorías, proveedores y movimientos de inventario mediante una interfaz web conectada a una base de datos relacional.
 
+## Capturas de pantalla
+
+### Dashboard
+![Dashboard](screenshots/DashBoard.png)
+
+### Gestión de productos
+![Productos](screenshots/Productos.png)
+
+### Gestión de categorías
+![Categorías](screenshots/Categorias.png)
+
+### Gestión de proveedores
+![Proveedores](screenshots/Proveedores.png)
+
+### Movimientos de inventario
+![Movimientos](screenshots/Movimientos.png)
 ## Funcionalidades
 
 - **Gestión de productos:** registro, consulta, edición y eliminación de productos.
