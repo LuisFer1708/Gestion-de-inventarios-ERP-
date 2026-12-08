@@ -1,0 +1,730 @@
+/* =====================================================
+   1. CONFIGURACIÓN GENERAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.5;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   2. CONTENEDOR PRINCIPAL
+===================================================== */
+
+.contenedor {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =====================================================
+   3. BARRA LATERAL AZUL OSCURO
+===================================================== */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: linear-gradient(180deg, #172554 0%, #0f172a 100%);
+    padding: 32px 18px;
+    box-shadow: 4px 0 20px rgba(15, 23, 42, 0.12);
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    margin: 0 0 45px 10px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.logo::before {
+    content: "▦";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-right: 10px;
+    border-radius: 10px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 23px;
+    vertical-align: middle;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin-bottom: 9px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 15px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+/* Iconos de navegación */
+
+.sidebar a::before {
+    display: inline-block;
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar a[data-seccion="dashboard"]::before {
+    content: "▦";
+}
+
+.sidebar a[data-seccion="productos"]::before {
+    content: "▣";
+}
+
+.sidebar a[data-seccion="categorias"]::before {
+    content: "▤";
+}
+
+.sidebar a[data-seccion="proveedores"]::before {
+    content: "♙";
+}
+
+.sidebar a[data-seccion="movimientos"]::before {
+    content: "⇄";
+}
+
+.sidebar a:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.sidebar a.activo {
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+}
+
+
+/* =====================================================
+   4. CONTENIDO PRINCIPAL
+===================================================== */
+
+.contenido {
+    flex: 1;
+    min-width: 0;
+    padding: 42px;
+}
+
+.encabezado {
+    margin-bottom: 35px;
+}
+
+.encabezado h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.8px;
+    margin-bottom: 7px;
+}
+
+.encabezado p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+
+/* =====================================================
+   5. TARJETAS DEL DASHBOARD
+===================================================== */
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tarjeta {
+    position: relative;
+    overflow: hidden;
+    background-color: #ffffff;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09);
+}
+
+.tarjeta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: #2563eb;
+}
+
+.tarjeta:nth-child(2)::before {
+    background-color: #0d9488;
+}
+
+.tarjeta:nth-child(3)::before {
+    background-color: #8b5cf6;
+}
+
+.tarjeta:nth-child(4)::before {
+    background-color: #f59e0b;
+}
+
+.tarjeta h3 {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 17px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.tarjeta p {
+    font-size: 34px;
+    font-weight: 700;
+    color: #1e40af;
+    letter-spacing: -1px;
+}
+
+.tarjeta:nth-child(2) p {
+    color: #0d9488;
+}
+
+.tarjeta:nth-child(3) p {
+    color: #7c3aed;
+}
+
+.tarjeta:nth-child(4) p {
+    color: #d97706;
+}
+
+
+/* =====================================================
+   6. RESUMEN DEL INVENTARIO
+===================================================== */
+
+.resumen {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #172554, #1e40af);
+    margin-top: 28px;
+    padding: 32px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(30, 64, 175, 0.16);
+}
+
+.resumen::after {
+    content: "▦";
+    position: absolute;
+    right: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 100px;
+    color: rgba(255, 255, 255, 0.08);
+}
+
+.resumen h2 {
+    color: #dbeafe;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.resumen p {
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+
+/* =====================================================
+   7. SECCIONES Y ENCABEZADOS
+===================================================== */
+
+.oculto {
+    display: none !important;
+}
+
+.seccion {
+    margin-top: 35px;
+}
+
+.encabezado-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 26px;
+    gap: 15px;
+}
+
+.encabezado-seccion h2 {
+    color: #0f172a;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    margin-bottom: 5px;
+}
+
+.encabezado-seccion p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   8. BOTONES
+===================================================== */
+
+button {
+    border: none;
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 12px 19px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+
+/* =====================================================
+   9. TABLAS
+===================================================== */
+
+.contenedor-tabla {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow-x: auto;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+thead {
+    background-color: #f8fafc;
+}
+
+th {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+th,
+td {
+    padding: 17px 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+td {
+    color: #334155;
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+
+/* =====================================================
+   10. BOTONES DE ACCIONES EN TABLAS
+===================================================== */
+
+td button {
+    padding: 8px 12px;
+    margin: 2px;
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+td button+button {
+    background-color: #dc2626;
+}
+
+td button+button:hover {
+    background-color: #b91c1c;
+}
+
+
+/* =====================================================
+   11. FORMULARIOS
+===================================================== */
+
+.formulario {
+    background-color: #ffffff;
+    padding: 28px;
+    margin-bottom: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.formulario h3 {
+    color: #0f172a;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 19px;
+}
+
+.campo label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    color: #1e293b;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.campo input::placeholder {
+    color: #94a3b8;
+}
+
+.acciones-formulario {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+
+/* =====================================================
+   12. BOTONES CANCELAR
+===================================================== */
+
+#btnCancelarProducto,
+#btnCancelarCategoria,
+#btnCancelarProveedor,
+#btnCancelarMovimiento {
+    background-color: #64748b;
+}
+
+#btnCancelarProducto:hover,
+#btnCancelarCategoria:hover,
+#btnCancelarProveedor:hover,
+#btnCancelarMovimiento:hover {
+    background-color: #475569;
+}
+
+
+/* =====================================================
+   13. DISEÑO RESPONSIVO
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .tarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contenido {
+        padding: 30px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .contenedor {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 20px;
+    }
+
+    .logo {
+        margin: 0 0 20px 0;
+        padding-bottom: 18px;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar li {
+        margin-bottom: 0;
+    }
+
+    .sidebar a {
+        padding: 10px 12px;
+    }
+
+    .sidebar a:hover {
+        transform: none;
+    }
+
+    .contenido {
+        padding: 22px;
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .encabezado-seccion {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .encabezado-seccion button {
+        width: 100%;
+    }
+
+    .formulario {
+        padding: 20px;
+    }
+
+    .resumen {
+        padding: 24px;
+    }
+
+    .resumen::after {
+        font-size: 70px;
+        right: 15px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .contenido {
+        padding: 16px;
+    }
+
+    .sidebar ul {
+        flex-direction: column;
+    }
+
+}
+
+/* =====================================================
+   VALIDACIONES DE FORMULARIOS
+===================================================== */
+
+.mensaje-error {
+    display: block;
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 5px;
+    min-height: 0;
+}
+
+.campo input.invalido,
+.campo select.invalido {
+    border-color: #dc2626;
+    outline: none;
+}
+
+/* =====================================================
+   BÚSQUEDA Y FILTROS DE PRODUCTOS
+===================================================== */
+
+.filtros-productos {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.filtros-productos .campo {
+    margin-bottom: 0;
+}
+
+.filtros-productos label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filtros-productos input,
+.filtros-productos select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.filtros-productos input:focus,
+.filtros-productos select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+@media (max-width: 768px) {
+    .filtros-productos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   GRÁFICOS DEL DASHBOARD
+===================================================== */
+
+.contenedor-graficos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.grafico-card {
+    background: #ffffff;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    min-width: 0;
+}
+
+.grafico-card h3 {
+    color: #172554;
+    font-size: 17px;
+    margin: 0 0 20px;
+}
+
+.grafico-card canvas {
+    width: 100% !important;
+    height: 300px !important;
+}
+
+@media (max-width: 900px) {
+    .contenedor-graficos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Iconos del menú lateral */
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar nav a i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Icono del título */
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar .logo i {
+    font-size: 22px;
+}

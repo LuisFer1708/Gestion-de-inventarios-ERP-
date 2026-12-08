@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de Inventario</title>
+
+    <!-- Font Awesome para los iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         CONTENEDOR PRINCIPAL
+    ====================================================== -->
+
+    <div class="contenedor">
+
+        <!-- =====================================================
+             BARRA LATERAL DE NAVEGACIÓN
+        ====================================================== -->
+
+        <aside class="sidebar">
+
+            <h2 class="logo">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Inventario
+            </h2>
+
+            <nav>
+                <ul>
+
+                    <li>
+                        <a href="#" class="activo" data-seccion="dashboard">
+                            <i class="fa-solid fa-chart-line"></i>
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" data-seccion="productos">
+                            <i class="fa-solid fa-box"></i>
+                            Productos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" data-seccion="categorias">
+                            <i class="fa-solid fa-layer-group"></i>
+                            Categorías
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" data-seccion="proveedores">
+                            <i class="fa-solid fa-truck"></i>
+                            Proveedores
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" data-seccion="movimientos">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                            Movimientos
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+        </aside>
+
+        <!-- =====================================================
+             CONTENIDO PRINCIPAL
+        ====================================================== -->
+
+        <main class="contenido">
+
+            <!-- =================================================
+                 SECCIÓN DEL DASHBOARD
+            ================================================== -->
+
+            <section id="seccionDashboard">
+
+                <header class="encabezado">
+                    <h1>Dashboard</h1>
+                    <p>Resumen general de tu inventario</p>
+                </header>
+
+                <!-- Tarjetas de indicadores -->
+
+                <section class="tarjetas">
+
+                    <div class="tarjeta">
+                        <h3>Total de productos</h3>
+                        <p id="totalProductos">0</p>
+                    </div>
+
+                    <div class="tarjeta">
+                        <h3>Categorías</h3>
+                        <p id="totalCategorias">0</p>
+                    </div>
+
+                    <div class="tarjeta">
+                        <h3>Proveedores</h3>
+                        <p id="totalProveedores">0</p>
+                    </div>
+
+                    <div class="tarjeta">
+                        <h3>Bajo inventario</h3>
+                        <p id="productosBajoStock">0</p>
+                    </div>
+
+                </section>
+
+                <!-- Valor total del inventario -->
+
+                <section class="resumen">
+
+                    <h2>Valor total del inventario</h2>
+                    <p id="valorTotalInventario">$0.00</p>
+
+                </section>
+
+                <!-- Gráficos del dashboard -->
+
+                <div class="contenedor-graficos">
+
+                    <div class="grafico-card">
+                        <h3>Productos por categoría</h3>
+                        <canvas id="graficoCategorias"></canvas>
+                    </div>
+
+                    <div class="grafico-card">
+                        <h3>Disponibilidad del inventario</h3>
+                        <canvas id="graficoDisponibilidad"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =================================================
+                 SECCIÓN DE PRODUCTOS
+            ================================================== -->
+
+            <section id="seccionProductos" class="seccion oculto">
+
+            <div class="encabezado-seccion">
+
+                <div>
+                    <h2>Productos</h2>
+                    <p>Administra los productos de tu inventario</p>
+                </div>
+
+                <div class="acciones-encabezado">
+
+                    <button type="button" id="btnExportarExcel">
+                        <i class="fa-solid fa-file-excel"></i>
+                        Exportar a Excel
+                    </button>
+
+                    <button id="btnNuevoProducto">
+                        + Nuevo producto
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Formulario para registrar productos -->
+
+            <div id="formularioProducto" class="formulario oculto">
+
+                <h3>Registrar nuevo producto</h3>
+
+                <form id="formNuevoProducto" novalidate>
+
+                    <div class="campo">
+                        <label for="nombreProducto">Nombre del producto</label>
+                        <input type="text" id="nombreProducto" placeholder="Ej. Monitor" required maxlength="100">
+                        <small class="mensaje-error" id="errorNombreProducto"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="precioProducto">Precio</label>
+                        <input type="number" id="precioProducto" placeholder="Ej. 2500" min="0.01" step="0.01" required>
+                        <small class="mensaje-error" id="errorPrecioProducto"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="stockProducto">Stock inicial</label>
+                        <input type="number" id="stockProducto" placeholder="Ej. 10" min="0" step="1" required>
+                        <small class="mensaje-error" id="errorStockProducto"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="categoriaProducto">Categoría</label>
+                        <select id="categoriaProducto" required>
+                            <option value="">Selecciona una categoría</option>
+                        </select>
+                        <small class="mensaje-error" id="errorCategoriaProducto"></small>
+                    </div>
+
+                    <div class="acciones-formulario">
+
+                        <button type="submit">
+                            Guardar producto
+                        </button>
+
+                        <button type="button" id="btnCancelarProducto">
+                            Cancelar
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- Búsqueda y filtros de productos -->
+
+            <div class="filtros-productos">
+
+                <div class="campo">
+                    <label for="buscarProducto">Buscar producto</label>
+                    <input type="search" id="buscarProducto" placeholder="Escribe el nombre del producto...">
+                </div>
+
+                <div class="campo">
+                    <label for="filtroCategoriaProductos">Filtrar por categoría</label>
+                    <select id="filtroCategoriaProductos">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="filtroStockProductos">Disponibilidad</label>
+                    <select id="filtroStockProductos">
+                        <option value="">Todos los productos</option>
+                        <option value="bajo">Stock bajo</option>
+                        <option value="disponible">Con existencias</option>
+                        <option value="agotado">Agotados</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Tabla de productos -->
+
+            <div class="contenedor-tabla">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Categoría</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaProductos">
+                        <!-- JavaScript colocará aquí los productos -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            </section>
+
+            <!-- =================================================
+                 SECCIÓN DE CATEGORÍAS
+            ================================================== -->
+
+            <section id="seccionCategorias" class="seccion oculto">
+
+                <div class="encabezado-seccion">
+
+                    <div>
+                        <h2>Categorías</h2>
+                        <p>Administra las categorías de tu inventario</p>
+                    </div>
+
+                    <button id="btnNuevaCategoria">
+                        + Nueva categoría
+                    </button>
+
+                </div>
+
+                <!-- Formulario para registrar categorías -->
+
+                <div id="formularioCategoria" class="formulario oculto">
+
+                    <h3>Registrar nueva categoría</h3>
+
+                    <form id="formNuevaCategoria" novalidate>
+
+                        <div class="campo">
+                            <label for="nombreCategoria">Nombre de la categoría</label>
+                            <input type="text" id="nombreCategoria" placeholder="Ej. Electrónica" required
+                                maxlength="100">
+                            <small class="mensaje-error" id="errorNombreCategoria"></small>
+                        </div>
+
+                        <div class="campo">
+                            <label for="descripcionCategoria">Descripción</label>
+                            <input type="text" id="descripcionCategoria" placeholder="Ej. Productos electrónicos"
+                                maxlength="255">
+                            <small class="mensaje-error" id="errorDescripcionCategoria"></small>
+                        </div>
+
+                        <div class="acciones-formulario">
+
+                            <button type="submit">
+                                Guardar categoría
+                            </button>
+
+                            <button type="button" id="btnCancelarCategoria">
+                                Cancelar
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- Tabla de categorías -->
+
+                <div class="contenedor-tabla">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaCategorias">
+                            <!-- JavaScript colocará aquí las categorías -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =================================================
+                 SECCIÓN DE PROVEEDORES
+            ================================================== -->
+
+            <section id="seccionProveedores" class="seccion oculto">
+
+                <div class="encabezado-seccion">
+
+                    <div>
+                        <h2>Proveedores</h2>
+                        <p>Administra los proveedores de tu inventario.</p>
+                    </div>
+
+                    <button id="btnNuevoProveedor">
+                        Nuevo proveedor
+                    </button>
+
+                </div>
+
+                <!-- Formulario para registrar proveedores -->
+
+                <div id="formularioProveedor" class="formulario oculto">
+
+                    <h3>Registrar nuevo proveedor</h3>
+
+                    <form id="formNuevoProveedor" novalidate>
+
+                        <div class="campo">
+                            <label for="nombreProveedor">Nombre</label>
+                            <input type="text" id="nombreProveedor" placeholder="Ej. Tech Solutions" required
+                                maxlength="100">
+                            <small class="mensaje-error" id="errorNombreProveedor"></small>
+                        </div>
+
+                        <div class="campo">
+                            <label for="telefonoProveedor">Teléfono</label>
+                            <input type="text" id="telefonoProveedor" placeholder="Ej. 3312345678" maxlength="20">
+                            <small class="mensaje-error" id="errorTelefonoProveedor"></small>
+                        </div>
+
+                        <div class="campo">
+                            <label for="correoProveedor">Correo electrónico</label>
+                            <input type="email" id="correoProveedor" placeholder="Ej. contacto@empresa.com"
+                                maxlength="1000">
+                            <small class="mensaje-error" id="errorCorreoProveedor"></small>
+                        </div>
+
+                        <div class="campo">
+                            <label for="direccionProveedor">Dirección</label>
+                            <input type="text" id="direccionProveedor" placeholder="Ej. Av. México 123"
+                                maxlength="2500">
+                            <small class="mensaje-error" id="errorDireccionProveedor"></small>
+                        </div>
+
+                        <div class="acciones-formulario">
+
+                            <button type="submit">
+                                Guardar proveedor
+                            </button>
+
+                            <button type="button" id="btnCancelarProveedor">
+                                Cancelar
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- Tabla de proveedores -->
+
+                <div class="contenedor-tabla">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Correo</th>
+                                <th>Dirección</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaProveedores">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =================================================
+                 SECCIÓN DE MOVIMIENTOS
+            ================================================== -->
+
+            <section id="seccionMovimientos" class="seccion oculto">
+
+                <div class="encabezado-seccion">
+
+                    <div>
+                        <h2>Movimientos</h2>
+                        <p>Registra entradas y salidas de productos de tu inventario.</p>
+                    </div>
+
+                    <button id="btnNuevoMovimiento">
+                        Nuevo movimiento
+                    </button>
+
+                </div>
+
+                <!-- Formulario para registrar movimientos -->
+
+                <div id="formularioMovimiento" class="formulario oculto">
+
+                    <h3>Registrar nuevo movimiento</h3>
+
+                    <form id="formNuevoMovimiento" novalidate>
+
+                        <div class="campo">
+                            <label for="productoMovimiento">Producto</label>
+                            <select id="productoMovimiento" required>
+                                <option value="">Selecciona un producto</option>
+                            </select>
+                            <small class="mensaje-error" id="errorProductoMovimiento"></small>
+                        </div>
+
+                        <div class="campo">
+                            <label for="tipoMovimiento">Tipo de movimiento</label>
+                            <select id="tipoMovimiento" required>
+                                <option value="">Selecciona el tipo</option>
+                                <option value="entrada">Entrada</option>
+                                <option value="salida">Salida</option>
+                            </select>
+                            <small class="mensaje-error" id="errorTipoMovimiento"></small>
+                        </div>
+
+                        <div class="campo">
+                            <label for="cantidadMovimiento">Cantidad</label>
+                            <input type="number" id="cantidadMovimiento" min="1" step="1" placeholder="Ej. 10" required>
+                            <small class="mensaje-error" id="errorCantidadMovimiento"></small>
+                        </div>
+
+                        <div class="campo">
+                            <label for="observacionMovimiento">Observación</label>
+                            <input type="text" id="observacionMovimiento" placeholder="Ej. Entrada por compra"
+                                maxlength="255">
+                            <small class="mensaje-error" id="errorObservacionMovimiento"></small>
+                        </div>
+
+                        <div class="acciones-formulario">
+
+                            <button type="submit">
+                                Guardar movimiento
+                            </button>
+
+                            <button type="button" id="btnCancelarMovimiento">
+                                Cancelar
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- Tabla de movimientos -->
+
+                <div class="contenedor-tabla">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Producto</th>
+                                <th>Tipo</th>
+                                <th>Cantidad</th>
+                                <th>Fecha</th>
+                                <th>Observación</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaMovimientos"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- =====================================================
+         LIBRERÍAS Y ARCHIVOS JAVASCRIPT
+    ====================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
